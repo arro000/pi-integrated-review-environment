@@ -57,7 +57,7 @@ export async function loadMeatSettings(): Promise<MeatSettings> {
 	} catch (error) {
 		if (isNodeError(error) && error.code === "ENOENT") return {};
 		throw new Error(
-			`Could not read pi-meat settings: ${error instanceof Error ? error.message : String(error)}`,
+			`Could not read Pi Review settings: ${error instanceof Error ? error.message : String(error)}`,
 			{ cause: error },
 		);
 	}
@@ -65,21 +65,21 @@ export async function loadMeatSettings(): Promise<MeatSettings> {
 	try {
 		value = JSON.parse(source) as MeatSettings;
 	} catch (error) {
-		throw new Error("Invalid pi-meat settings JSON", { cause: error });
+		throw new Error("Invalid Pi Review settings JSON", { cause: error });
 	}
 	if (typeof value !== "object" || value === null)
-		throw new Error("Invalid pi-meat settings: expected object");
+		throw new Error("Invalid Pi Review settings: expected object");
 	if (
 		value.defaultModel !== undefined &&
 		typeof value.defaultModel !== "string"
 	)
-		throw new Error("Invalid pi-meat settings: defaultModel must be a string");
+		throw new Error("Invalid Pi Review settings: defaultModel must be a string");
 	if (
 		value.thinkingLevel !== undefined &&
 		!THINKING_LEVELS.includes(value.thinkingLevel)
 	)
 		throw new Error(
-			"Invalid pi-meat settings: thinkingLevel must be a supported level",
+			"Invalid Pi Review settings: thinkingLevel must be a supported level",
 		);
 	if (
 		value.startupMode !== undefined &&
@@ -87,14 +87,14 @@ export async function loadMeatSettings(): Promise<MeatSettings> {
 		value.startupMode !== "on-demand"
 	)
 		throw new Error(
-			"Invalid pi-meat settings: startupMode must be default or on-demand",
+			"Invalid Pi Review settings: startupMode must be default or on-demand",
 		);
 	if (
 		value.backgroundPreprocess !== undefined &&
 		typeof value.backgroundPreprocess !== "boolean"
 	)
 		throw new Error(
-			"Invalid pi-meat settings: backgroundPreprocess must be a boolean",
+			"Invalid Pi Review settings: backgroundPreprocess must be a boolean",
 		);
 	return {
 		...(value.defaultModel ? { defaultModel: value.defaultModel } : {}),
@@ -128,7 +128,7 @@ export async function resolveMeatModel(
 		);
 		if (selected) return selected;
 		throw new Error(
-			`Configured pi-meat model is unavailable: ${configured}. Open /meat-settings to choose another.`,
+			`Configured Pi Review model is unavailable: ${configured}. Open /review-settings to choose another.`,
 		);
 	}
 	return ctx.model &&
@@ -147,7 +147,7 @@ function isSafeModel(model: { provider: string; id: string }): boolean {
 
 export async function openMeatSettings(ctx: ExtensionContext): Promise<void> {
 	if (ctx.mode !== "tui") {
-		ctx.ui.notify("/meat settings requires Pi TUI", "error");
+		ctx.ui.notify("/review-settings requires Pi TUI", "error");
 		return;
 	}
 
@@ -212,9 +212,9 @@ export async function openMeatSettings(ctx: ExtensionContext): Promise<void> {
 		const items: SettingItem[] = [
 			{
 				id: "defaultModel",
-				label: "Meat model",
+				label: "Reading diff model",
 				currentValue: current ?? "",
-				description: "Model used by Meat. Pi active model remains unchanged.",
+				description: "Model used to build reading diffs. The active Pi model is unchanged.",
 				submenu: (value, selectDone) => {
 					const picker = new SelectList(
 						modelItems,
@@ -230,9 +230,9 @@ export async function openMeatSettings(ctx: ExtensionContext): Promise<void> {
 			},
 			{
 				id: "thinkingLevel",
-				label: "Meat thinking",
+				label: "Reading diff thinking",
 				currentValue: selectedThinkingLevel(),
-				description: "Reasoning depth used by Meat only.",
+				description: "Reasoning depth used to build reading diffs only.",
 				submenu: (value, selectDone) => {
 					const thinkingItems: SelectItem[] = supportedThinkingLevels().map(
 						(level) => ({ value: level, label: level }),
@@ -251,7 +251,7 @@ export async function openMeatSettings(ctx: ExtensionContext): Promise<void> {
 			},
 			{
 				id: "startupMode",
-				label: "Meat startup",
+				label: "Reading diff startup",
 				currentValue: settings.startupMode ?? "default",
 				description: "Start automatically or only from the reading view.",
 				submenu: (value, selectDone) => {
@@ -302,7 +302,7 @@ export async function openMeatSettings(ctx: ExtensionContext): Promise<void> {
 					.then(() => saveMeatSettings(snapshot))
 					.then(
 						() =>
-							ctx.ui.setStatus("pi-meat", `🥩 ${sanitizeTerminalText(status)}`),
+							ctx.ui.setStatus("pi-review", `Pi Review · ${sanitizeTerminalText(status)}`),
 						(error) =>
 							ctx.ui.notify(
 								`Could not save settings: ${sanitizeTerminalText(error instanceof Error ? error.message : String(error))}`,
@@ -316,7 +316,7 @@ export async function openMeatSettings(ctx: ExtensionContext): Promise<void> {
 		);
 		const container = new Container();
 		container.addChild(
-			new Text(theme.fg("accent", theme.bold("🥩 pi-meat settings")), 1, 1),
+			new Text(theme.fg("accent", theme.bold("Pi Review settings")), 1, 1),
 		);
 		container.addChild(
 			new Text(theme.fg("dim", "Enter changes setting · Esc closes"), 1, 0),

@@ -4,7 +4,7 @@ import {
 	providerSessionHeaders,
 	type AttributedModel,
 	withProviderSessionHeaders,
-} from "../extensions/pi-meat/attribution.ts";
+} from "../extensions/pi-review/attribution.ts";
 
 const opencode: AttributedModel = {
 	provider: "opencode",

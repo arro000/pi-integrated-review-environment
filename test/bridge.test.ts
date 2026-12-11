@@ -3,8 +3,8 @@ import { chmod, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import type { AssistantMessage } from "@earendil-works/pi-ai";
-import { runBridge } from "../extensions/pi-meat/bridge.ts";
+import type { AssistantMessage, ToolCall } from "@earendil-works/pi-ai";
+import { runBridge } from "../extensions/pi-review/bridge.ts";
 
 const assistant: AssistantMessage = {
 	role: "assistant",
@@ -306,7 +306,8 @@ test("recovers when a model tool call has malformed arguments", async () => {
 								type: "toolCall",
 								id: "malformed-1",
 								name: "preview_plan",
-								arguments: undefined as unknown as Record<string, unknown>,
+								// SAFETY: simulate a provider response that violates the SDK type.
+								arguments: undefined as unknown as ToolCall["arguments"],
 							},
 						],
 						stopReason: "toolUse",

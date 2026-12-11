@@ -1,4 +1,4 @@
-// pi-meat-bridge adapts Meat's provider-neutral Model interface to a JSONL
+// The Go bridge adapts Meat's provider-neutral Model interface to a JSONL
 // client. The Pi extension owns the actual model call, so credentials and
 // subscription tokens never leave Pi's process.
 package main

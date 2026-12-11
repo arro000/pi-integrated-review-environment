@@ -7,15 +7,21 @@
 - local validation-tool results derived only from selected diff;
 - provider state needed to continue same model conversation.
 
-Repository read/grep tools are disabled. pi-meat does not intentionally send unrelated repository files, ignored files, `.git` metadata, or local cache contents.
+Repository read/grep tools are disabled for abridgement. Pi Review does not intentionally send unrelated repository files, ignored files, `.git` metadata, or local cache contents.
 
 Provider handling, retention, and training policies depend on model/provider configured in Pi. Review provider policy before processing sensitive code.
 
+### Agent review
+
+The review handoff sends the Git selector, diff paths, and any comments and quoted snippets to the current Pi agent as a user message. This is separate from abridgement: the Pi agent can read the original diff and repository through its normal tools, and Pi's usual session and provider policies apply.
+
 ### Background pre-processing
 
-Background pre-processing is opt-in and off by default. While it is enabled, a committed diff is sent to the configured model provider without a per-commit confirmation. Only committed revisions are pre-processed: staged and unstaged changes are never watched, because their content changes on every edit. Disable the toggle in `/meat-settings` to stop all automatic provider calls; Pi events and the `git rev-parse HEAD` poll stop doing work immediately.
+Background pre-processing is opt-in and off by default. While it is enabled, a committed diff is sent to the configured model provider without a per-commit confirmation. Only committed revisions are pre-processed: staged and unstaged changes are never watched, because their content changes on every edit. Disable the toggle in `/review-settings` to stop background pre-processing; Pi events and the `git rev-parse HEAD` poll stop doing work immediately.
 
 ## Data kept local
+
+The cache and settings paths keep their historical names, so upgrading does not move or discard local data.
 
 Default cache: `~/.pi/agent/cache/pi-meat/`
 
@@ -26,10 +32,10 @@ Default cache: `~/.pi/agent/cache/pi-meat/`
 
 Default settings: `~/.pi/agent/pi-meat.json`
 
-- selected default model label, Meat thinking level, startup mode, and the background pre-processing toggle;
+- selected default model label, reading diff thinking level, startup mode, and the background pre-processing toggle;
 - no API key or provider credential.
 
-Cache is plaintext. On each run, pi-meat recursively tightens current and legacy cache trees to `0700` directories and `0600` files on POSIX systems. Disk encryption, backups, administrator access, malware, and custom cache locations remain outside pi-meat control.
+Cache is plaintext. On each run, Pi Review recursively tightens current and legacy cache trees to `0700` directories and `0600` files on POSIX systems. Disk encryption, backups, administrator access, malware, and custom cache locations remain outside Pi Review control.
 
 ## Credentials
 
@@ -49,4 +55,4 @@ Use `PI_MEAT_CACHE` to choose another location. Use `--fresh` to bypass cached r
 
 ## Telemetry
 
-pi-meat adds no independent analytics or telemetry. Network traffic consists of provider calls made through Pi and possible Go module downloads when helper falls back to `go run`.
+Pi Review adds no independent analytics or telemetry. Network traffic consists of provider calls made through Pi and possible Go module downloads when helper falls back to `go run`.

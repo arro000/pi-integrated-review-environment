@@ -1,8 +1,8 @@
-# pi-meat implementation plan
+# Pi Review implementation plan
 
 ## Product contract
 
-pi-meat turns Meat's abridgement engine into a first-class Pi reading experience. It uses the active model and subscription already authenticated in Pi; provider credentials are never handed to the Go child process.
+Pi Review combines a Git diff viewer, inline comments, and an agent review handoff. Meat is the internal reading-diff engine. It uses the active model and subscription already authenticated in Pi; provider credentials are never handed to the Go child process.
 
 ## Architecture
 

@@ -11,10 +11,10 @@ import { loadMeatSettings, resolveMeatModel } from "./settings.ts";
 import { sanitizeTerminalText } from "./terminal.ts";
 
 /**
- * Dedicated status key. `pi-meat` is already owned by the `/meat` loader and by
+ * Dedicated status key. `pi-review` is already owned by the `/review` loader and by
  * the settings picker, so sharing it would make both flicker.
  */
-const STATUS_KEY = "pi-meat-warm";
+const STATUS_KEY = "pi-review-warm";
 
 /** Commands that can produce a new revision worth pre-processing. */
 const COMMIT_COMMAND =
@@ -67,7 +67,7 @@ export class CommitWarmer {
 		this.schedule(this.delay);
 	}
 
-	/** Preempts background work so an explicit `/meat` run owns the bridge. */
+	/** Preempts background work so an explicit `/review` run owns the bridge. */
 	cancel(): void {
 		this.active?.controller.abort();
 	}
@@ -181,7 +181,7 @@ export class CommitWarmer {
 
 			ctx.ui.setStatus(
 				STATUS_KEY,
-				`🥩 pre-processing ${revision.slice(0, 12)}`,
+				`Pi Review · pre-processing ${revision.slice(0, 12)}`,
 			);
 			await generateAbridged({
 				ctx,
@@ -191,7 +191,7 @@ export class CommitWarmer {
 				source,
 				signal: controller.signal,
 				onProgress: (message) =>
-					ctx.ui.setStatus(STATUS_KEY, `🥩 ${sanitizeTerminalText(message)}`),
+					ctx.ui.setStatus(STATUS_KEY, `Pi Review · ${sanitizeTerminalText(message)}`),
 			});
 			await pruneCacheRoots(dirname(target.cacheRoot), CACHE_ROOT_LIMIT, [
 				target.cacheRoot,

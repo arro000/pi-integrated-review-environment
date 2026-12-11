@@ -1,8 +1,12 @@
 # Changelog
 
-All notable changes to pi-meat are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
+All notable changes to Pi Review (formerly pi-meat) are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+- Rebrand as Pi Review, with an agent-first review workflow and the new package name `@andreaarrighi/pi-review`.
+- Add `/review` and `/review-settings`; keep `/meat`, `/meat-settings`, the settings shortcut, and existing cache and settings paths compatible.
+- Update to Pi 1.9.1 and group Pi SDK updates in Dependabot.
 
 ## [0.3.3] - 2026-09-28
 
@@ -96,11 +100,11 @@ All notable changes to pi-meat are documented here. Format follows [Keep a Chang
 - Restricted cache directories/files to owner-only POSIX permissions.
 - Added strict bridge event validation, protocol negotiation, and terminal-text sanitization.
 
-[Unreleased]: https://github.com/arro000/pi-meat/compare/v0.3.3...HEAD
-[0.3.3]: https://github.com/arro000/pi-meat/compare/v0.3.2...v0.3.3
-[0.3.2]: https://github.com/arro000/pi-meat/compare/v0.3.1...v0.3.2
-[0.3.1]: https://github.com/arro000/pi-meat/compare/v0.3.0...v0.3.1
-[0.3.0]: https://github.com/arro000/pi-meat/compare/v0.2.0...v0.3.0
-[0.2.0]: https://github.com/arro000/pi-meat/compare/v0.1.1...v0.2.0
-[0.1.1]: https://github.com/arro000/pi-meat/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/arro000/pi-meat/releases/tag/v0.1.0
+[Unreleased]: https://github.com/arro000/pi-review/compare/v0.3.3...HEAD
+[0.3.3]: https://github.com/arro000/pi-review/compare/v0.3.2...v0.3.3
+[0.3.2]: https://github.com/arro000/pi-review/compare/v0.3.1...v0.3.2
+[0.3.1]: https://github.com/arro000/pi-review/compare/v0.3.0...v0.3.1
+[0.3.0]: https://github.com/arro000/pi-review/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/arro000/pi-review/compare/v0.1.1...v0.2.0
+[0.1.1]: https://github.com/arro000/pi-review/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/arro000/pi-review/releases/tag/v0.1.0

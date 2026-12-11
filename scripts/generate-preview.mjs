@@ -12,7 +12,7 @@ const colors = {
 	muted: [159, 169, 185, 255],
 	red: [145, 59, 68, 255],
 	green: [48, 122, 84, 255],
-	accent: [238, 113, 92, 255],
+	accent: [117, 180, 246, 255],
 };
 
 const font = {
@@ -110,14 +110,14 @@ function chunk(type, data) {
 rect(0, 0, width, height, colors.background);
 rect(48, 48, width - 96, height - 96, colors.panel);
 rect(48, 48, 14, height - 96, colors.accent);
-text("PI-MEAT", 112, 105, 12, colors.text);
-text("READ THE CHANGE. SKIP THE GRISTLE.", 116, 228, 5, colors.muted);
+text("PI REVIEW", 112, 105, 12, colors.text);
+text("REVIEW GIT CHANGES WITH PI", 116, 228, 5, colors.muted);
 rect(116, 334, 350, 54, colors.red);
 rect(116, 406, 500, 54, colors.green);
 text("- NOISE", 140, 345, 4, colors.text);
 text("+ SIGNAL", 140, 417, 4, colors.text);
-rightAlignedText("NAVIGABLE READING DIFFS FOR PI", 1136, 354, 3, colors.text);
-rightAlignedText("POWERED BY MEAT", 1136, 418, 3, colors.muted);
+rightAlignedText("BROWSE DIFFS AND COMMENT", 1136, 354, 3, colors.text);
+rightAlignedText("HAND OFF TO YOUR AGENT", 1136, 418, 3, colors.muted);
 
 const raw = Buffer.alloc((width * 4 + 1) * height);
 for (let row = 0; row < height; row++) {
@@ -135,7 +135,7 @@ const png = Buffer.concat([
 	chunk("IDAT", deflateSync(raw, { level: 9 })),
 	chunk("IEND", Buffer.alloc(0)),
 ]);
-writeFileSync(new URL("../assets/pi-meat-preview.png", import.meta.url), png);
+writeFileSync(new URL("../assets/pi-review-preview.png", import.meta.url), png);
 process.stdout.write(
-	`wrote assets/pi-meat-preview.png (${png.length} bytes)\n`,
+	`wrote assets/pi-review-preview.png (${png.length} bytes)\n`,
 );

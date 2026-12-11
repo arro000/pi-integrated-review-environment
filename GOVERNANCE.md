@@ -1,6 +1,6 @@
 # Governance
 
-pi-meat uses lightweight single-maintainer governance.
+Pi Review uses lightweight single-maintainer governance.
 
 ## Maintainer
 

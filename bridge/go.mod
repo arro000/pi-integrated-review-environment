@@ -1,4 +1,4 @@
-module github.com/arro000/pi-meat/bridge
+module github.com/arro000/pi-review/bridge
 
 go 1.24.13
 

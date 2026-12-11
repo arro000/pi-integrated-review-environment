@@ -35,10 +35,10 @@ try {
 	const [packageReport] = Array.isArray(report) ? report : Object.values(report);
 	if (!packageReport?.filename) throw new Error("npm pack returned no package");
 	archive = join(root, packageReport.filename);
-	temporary = mkdtempSync(join(tmpdir(), "pi-meat-package-"));
+	temporary = mkdtempSync(join(tmpdir(), "pi-review-package-"));
 	writeFileSync(
 		join(temporary, "package.json"),
-		'{"name":"pi-meat-package-smoke","private":true,"version":"0.0.0"}\n',
+		'{"name":"pi-review-package-smoke","private":true,"version":"0.0.0"}\n',
 	);
 	const installed = spawnSync(
 		npm.file,
@@ -59,12 +59,12 @@ try {
 		temporary,
 		"node_modules",
 		"@andreaarrighi",
-		"pi-meat",
+		"pi-review",
 	);
 	const manifest = JSON.parse(
 		readFileSync(join(packageRoot, "package.json"), "utf8"),
 	);
-	if (manifest.name !== "@andreaarrighi/pi-meat")
+	if (manifest.name !== "@andreaarrighi/pi-review")
 		throw new Error("wrong package name");
 	if (manifest.main !== undefined)
 		throw new Error("Pi-only package must not declare main");
@@ -80,7 +80,7 @@ try {
 		"bridge/main.go",
 		"LICENSE",
 		"SECURITY.md",
-		"assets/pi-meat-preview.png",
+		"assets/pi-review-preview.png",
 		"scripts/generate-preview.mjs",
 	]) {
 		if (!existsSync(join(packageRoot, file)))

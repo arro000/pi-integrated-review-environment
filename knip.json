@@ -1,7 +1,7 @@
 {
   "$schema": "https://unpkg.com/knip@5/schema.json",
   "entry": [
-    "extensions/pi-meat/index.ts",
+    "extensions/pi-review/index.ts",
     "scripts/**/*.mjs",
     "test/**/*.test.ts"
   ],

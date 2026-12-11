@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { AssistantMessage } from "@earendil-works/pi-ai";
-import { fromPiResponse, PROVIDER_STATE, toPiContext, type GenerateRequest } from "../extensions/pi-meat/protocol.ts";
+import { fromPiResponse, PROVIDER_STATE, toPiContext, type GenerateRequest } from "../extensions/pi-review/protocol.ts";
 
 const usage = {
 	input: 10,

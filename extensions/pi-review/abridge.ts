@@ -39,7 +39,7 @@ function meatModelLabel(model: MeatModel): string {
 }
 
 /**
- * Content-addressed abridgement target. Foreground `/meat` runs and background
+ * Content-addressed abridgement target. Foreground `/review` runs and background
  * pre-processing must derive the same key, otherwise warmed artifacts are never
  * read back and every run pays for a fresh model call.
  */
@@ -132,7 +132,7 @@ export async function generateAbridged(
 			if (response.stopReason === "error")
 				throw new Error(response.errorMessage ?? "Pi model call failed");
 			if (response.stopReason === "aborted")
-				throw new Error("Meat model call cancelled");
+				throw new Error("Reading diff model call cancelled");
 			return response;
 		},
 	});

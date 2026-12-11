@@ -1,4 +1,4 @@
-import type { AssistantMessage, Message, Tool } from "@earendil-works/pi-ai";
+import type { AssistantMessage, JsonObject, Message, Tool } from "@earendil-works/pi-ai";
 
 export const PROTOCOL_VERSION = 1;
 export const PROVIDER_STATE = "pi-meat/pi-ai-assistant-v1";
@@ -162,9 +162,10 @@ export function fromPiResponse(response: AssistantMessage): WireBlock[] {
 	return blocks;
 }
 
-function asObject(value: unknown): Record<string, unknown> {
+function asObject(value: unknown): JsonObject {
+	// Bridge arguments arrive through JSON.parse; only the outer object shape needs checking.
 	return value && typeof value === "object" && !Array.isArray(value)
-		? (value as Record<string, unknown>)
+		? (value as JsonObject)
 		: {};
 }
 

@@ -19,7 +19,7 @@ import {
 	pruneCacheRoots,
 	readCache,
 	secureCacheTree,
-} from "../extensions/pi-meat/cache.ts";
+} from "../extensions/pi-review/cache.ts";
 
 const posix = process.platform !== "win32";
 const mode = (value: number) => value & 0o777;

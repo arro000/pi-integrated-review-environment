@@ -17,9 +17,9 @@ import type {
 	ExtensionAPI,
 	ExtensionContext,
 } from "@earendil-works/pi-coding-agent";
-import { abridgeTarget, readAbridged } from "../extensions/pi-meat/abridge.ts";
-import { readGitDiff } from "../extensions/pi-meat/git.ts";
-import { CommitWarmer, isCommitCommand } from "../extensions/pi-meat/warm.ts";
+import { abridgeTarget, readAbridged } from "../extensions/pi-review/abridge.ts";
+import { readGitDiff } from "../extensions/pi-review/git.ts";
+import { CommitWarmer, isCommitCommand } from "../extensions/pi-review/warm.ts";
 
 const run = promisify(execFile);
 

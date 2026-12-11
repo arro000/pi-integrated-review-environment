@@ -17,7 +17,7 @@ import {
 	resolveMeatModel,
 } from "./settings.ts";
 
-const BRAND = "🥩 pi-meat";
+const BRAND = "Pi Review";
 
 interface ArtifactEntry {
 	summary: string;
@@ -90,7 +90,7 @@ async function chooseMeatAction(
 	return undefined;
 }
 
-export default function piMeat(pi: ExtensionAPI) {
+export default function piReview(pi: ExtensionAPI) {
 	const warmer = new CommitWarmer(pi);
 
 	pi.on("session_start", (_event, ctx) => warmer.arm(ctx));
@@ -115,13 +115,12 @@ export default function piMeat(pi: ExtensionAPI) {
 		);
 	});
 
-	pi.registerCommand("meat", {
-		description:
-			"Open a navigable Meat reading diff using your configured Pi model",
+	const reviewCommand: Parameters<ExtensionAPI["registerCommand"]>[1] = {
+		description: "Browse Git changes and review them with Pi",
 		handler: async (args, ctx) => {
 			if (ctx.mode !== "tui") {
 				ctx.ui.notify(
-					"pi-meat currently requires Pi's interactive TUI",
+					"Pi Review currently requires Pi's interactive TUI",
 					"error",
 				);
 				return;
@@ -147,7 +146,7 @@ export default function piMeat(pi: ExtensionAPI) {
 				const model = await resolveMeatModel(ctx, settings.defaultModel);
 				if (!model) {
 					ctx.ui.notify(
-						"Select and authenticate a Pi model first (/meat-settings)",
+						"Select and authenticate a Pi model first (/review-settings)",
 						"error",
 					);
 					return;
@@ -220,8 +219,8 @@ export default function piMeat(pi: ExtensionAPI) {
 						startComputation = () => {
 							if (result || (computation && !generationFailed)) return;
 							generationFailed = false;
-							createdViewer.setProgress("Starting Meat…");
-							ctx.ui.setStatus("pi-meat", "🥩 Starting Meat…");
+							createdViewer.setProgress("Building reading diff…");
+							ctx.ui.setStatus("pi-review", "Pi Review · Building reading diff…");
 							computation = (async () => {
 								const computed = await generateAbridged({
 									ctx,
@@ -233,8 +232,8 @@ export default function piMeat(pi: ExtensionAPI) {
 									onProgress: (message) => {
 										createdViewer.setProgress(message);
 										ctx.ui.setStatus(
-											"pi-meat",
-											`🥩 ${sanitizeTerminalText(message)}`,
+											"pi-review",
+											`Pi Review · ${sanitizeTerminalText(message)}`,
 										);
 										tui.requestRender();
 									},
@@ -246,7 +245,7 @@ export default function piMeat(pi: ExtensionAPI) {
 										computed.result.smartDiff,
 										computed.result.summary,
 									);
-									ctx.ui.setStatus("pi-meat", "🥩 Reading diff ready");
+									ctx.ui.setStatus("pi-review", "Pi Review · Reading diff ready");
 									tui.requestRender();
 								}
 							})().catch((error) => {
@@ -255,7 +254,7 @@ export default function piMeat(pi: ExtensionAPI) {
 								createdViewer.setReadingError(
 									error instanceof Error ? error.message : String(error),
 								);
-								ctx.ui.setStatus("pi-meat", "🥩 Reading diff failed");
+								ctx.ui.setStatus("pi-review", "Pi Review · Reading diff failed");
 								tui.requestRender();
 							});
 						};
@@ -289,7 +288,7 @@ export default function piMeat(pi: ExtensionAPI) {
 					},
 				);
 				await computation;
-				ctx.ui.setStatus("pi-meat", undefined);
+				ctx.ui.setStatus("pi-review", undefined);
 				if (!result || !paths) return;
 
 				const artifact: ArtifactEntry = {
@@ -315,11 +314,11 @@ export default function piMeat(pi: ExtensionAPI) {
 								.join("\n")}`
 						: "";
 					pi.sendUserMessage(
-						`Review the ${source} changes. Meat's reading diff is at ${paths.reading}; the immutable original diff is at ${paths.original}. Start from the reading diff for intent, but verify every finding against the original diff and repository source. Focus on correctness, regressions, security, and architectural consequences rather than style.${commentContext}`,
+						`Review the ${source} changes. The reading diff is at ${paths.reading}; the immutable original diff is at ${paths.original}. Start from the reading diff for intent, but verify every finding against the original diff and repository source. Focus on correctness, regressions, security, and architectural consequences rather than style.${commentContext}`,
 					);
 				}
 			} catch (error) {
-				ctx.ui.setStatus("pi-meat", undefined);
+				ctx.ui.setStatus("pi-review", undefined);
 				ctx.ui.notify(
 					sanitizeTerminalText(
 						error instanceof Error ? error.message : String(error),
@@ -328,17 +327,24 @@ export default function piMeat(pi: ExtensionAPI) {
 				);
 			}
 		},
-	});
+	};
+	pi.registerCommand("review", reviewCommand);
+	pi.registerCommand("meat", { ...reviewCommand, description: "Alias for /review" });
 
-	pi.registerCommand("meat-settings", {
-		description: "Configure pi-meat model in TUI",
+	const settingsCommand: Parameters<ExtensionAPI["registerCommand"]>[1] = {
+		description: "Configure Pi Review",
 		handler: async (_args, ctx) => {
 			await openMeatSettingsSafely(ctx);
 		},
+	};
+	pi.registerCommand("review-settings", settingsCommand);
+	pi.registerCommand("meat-settings", {
+		...settingsCommand,
+		description: "Alias for /review-settings",
 	});
 
 	pi.registerShortcut("ctrl+shift+m", {
-		description: "Open pi-meat settings",
+		description: "Open Pi Review settings",
 		handler: async (ctx) => {
 			await openMeatSettingsSafely(ctx);
 		},
@@ -386,7 +392,7 @@ function parseArgs(raw: string): { source: string; fresh: boolean } {
 	if (fresh) tokens.splice(freshIndex, 1);
 	if (tokens.length > 1)
 		throw new Error(
-			"Usage: /meat [HEAD|revision|range|staged|worktree|all] [--fresh]",
+			"Usage: /review [HEAD|revision|range|staged|worktree|all] [--fresh]",
 		);
 	const value = tokens[0] ?? "HEAD";
 	return { source: value === "w" ? "worktree" : value, fresh };

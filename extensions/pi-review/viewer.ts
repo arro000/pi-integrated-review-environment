@@ -122,7 +122,7 @@ export class MeatDiffViewer {
 	private readonly original: ParsedDiff;
 	private readonly options: MeatDiffViewerOptions;
 	private summary: string;
-	private progressMessage = "Starting Meat…";
+	private progressMessage = "Building reading diff…";
 	private readingError: string | undefined;
 	private readingStarted: boolean;
 
@@ -172,7 +172,7 @@ export class MeatDiffViewer {
 	/** Clears a failed reading diff and asks the host to generate it again. */
 	private restartReading(): void {
 		this.readingError = undefined;
-		this.progressMessage = "Starting Meat…";
+		this.progressMessage = "Building reading diff…";
 		this.readingStarted = true;
 		this.mode = "reading";
 		this.options.startReading?.();
@@ -340,7 +340,7 @@ export class MeatDiffViewer {
 			const noun = this.comments.length === 1 ? "comment" : "comments";
 			commentCount = ` · ${this.comments.length} ${noun}`;
 		}
-		const restartHint = this.canRestart ? " · Enter/R restart Meat" : "";
+		const restartHint = this.canRestart ? " · Enter/R retry" : "";
 		const selectionHint = this.selection
 			? ` · ${this.selection.cells.length === 1 ? "1 line" : `${this.selection.cells.length} lines`} selected`
 			: "";
@@ -455,8 +455,8 @@ export class MeatDiffViewer {
 				: theme.fg("dim", "ORIGINAL");
 		const layout = effectiveLayout === "split" ? "SIDE-BY-SIDE" : "UNIFIED";
 		let detail = this.readingStarted
-			? `◌ Meat is processing · ${this.progressMessage}`
-			: "○ Meat is on demand · open Reading and press Enter to start";
+			? `◌ Reading diff in progress · ${this.progressMessage}`
+			: "○ Reading diff on demand · open Reading and press Enter to start";
 		if (this.reading) detail = `● ${this.summary || "Reading diff ready"}`;
 		else if (this.readingError)
 			detail = `× Reading diff failed: ${this.readingError}`;
@@ -479,7 +479,7 @@ export class MeatDiffViewer {
 				: fit(fileLabel, width);
 		return [
 			fit(
-				`${theme.fg("accent", theme.bold("🥩 pi-meat"))}  ${reading}  ${original}  ${theme.fg("muted", layout)}`,
+				`${theme.fg("accent", theme.bold("Pi Review"))}  ${reading}  ${original}  ${theme.fg("muted", layout)}`,
 				width,
 			),
 			fit(
@@ -507,7 +507,7 @@ export class MeatDiffViewer {
 				"Mouse: hold left and drag to select diff text · right-click comments the selection, or the line under the cursor",
 			),
 			muted(
-				"After a failure: Enter or R restarts Meat and rebuilds the reading diff",
+				"After a failure: Enter or R retries the reading diff",
 			),
 		];
 	}
@@ -575,7 +575,7 @@ export class MeatDiffViewer {
 		if (this.mode === "reading" && !this.reading) {
 			if (!this.readingStarted)
 				return [
-					this.options.theme.fg("accent", "Start Meat?"),
+					this.options.theme.fg("accent", "Build reading diff?"),
 					this.options.theme.fg(
 						"muted",
 						"Press Enter to build the reading diff",
@@ -591,12 +591,12 @@ export class MeatDiffViewer {
 						this.options.theme.fg(
 							"accent",
 							this.canRestart
-								? "Press Enter (or R) to restart Meat and retry the analysis"
-								: "Close the viewer and run /meat again",
+								? "Press Enter (or R) to retry the reading diff"
+								: "Close the viewer and run /review again",
 						),
 					]
 				: [
-						this.options.theme.fg("accent", "Meat is processing…"),
+						this.options.theme.fg("accent", "Reading diff in progress…"),
 						this.options.theme.fg(
 							"muted",
 							sanitizeTerminalText(this.progressMessage),
@@ -1220,7 +1220,7 @@ export class MeatDiffViewer {
 	}
 
 	private handleHeaderClick(column: number): void {
-		const brandWidth = visibleWidth("🥩 pi-meat  ");
+		const brandWidth = visibleWidth("Pi Review  ");
 		const readingEnd =
 			brandWidth + visibleWidth(this.reading ? "READING ✨" : "READING");
 		const originalStart = readingEnd + 2;

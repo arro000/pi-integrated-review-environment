@@ -1,14 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { Theme } from "@earendil-works/pi-coding-agent";
+import { stripVTControlCharacters } from "node:util";
+import { initTheme, type Theme } from "@earendil-works/pi-coding-agent";
 import { visibleWidth } from "@earendil-works/pi-tui";
-import { buildSplitRows } from "../extensions/pi-meat/diff-layout.ts";
+import { buildSplitRows } from "../extensions/pi-review/diff-layout.ts";
 import {
 	CommentDialog,
 	MeatDiffViewer,
 	type CommentAnchor,
-} from "../extensions/pi-meat/viewer.ts";
+} from "../extensions/pi-review/viewer.ts";
 import { parseUnifiedDiff } from "../internal/diff.ts";
+
+initTheme("dark", false);
 
 const diff = `diff --git a/src/a.ts b/src/a.ts
 --- a/src/a.ts
@@ -68,7 +71,7 @@ test("renders bounded side-by-side content with stable file sidebar", () => {
 		viewportHeight: () => 12,
 		done: () => {},
 	});
-	const first = viewer.render(120);
+	const first = viewer.render(120).map(stripVTControlCharacters);
 	assert.ok(first.every((line) => visibleWidth(line) <= 120));
 	assert.ok(first.some((line) => line.includes("FILES 2")));
 	assert.ok(first.some((line) => line.includes("OLD") && line.includes("NEW")));
@@ -77,7 +80,7 @@ test("renders bounded side-by-side content with stable file sidebar", () => {
 	);
 
 	viewer.handleInput("n");
-	const second = viewer.render(120);
+	const second = viewer.render(120).map(stripVTControlCharacters);
 	assert.ok(
 		second.some((line) => line.includes("before") && line.includes("after")),
 	);
@@ -109,7 +112,7 @@ test("keeps the useful path tail in the sidebar and labels the full path", () =>
 	);
 });
 
-test("shows Meat progress until the reading diff is ready", () => {
+test("shows generation progress until the reading diff is ready", () => {
 	const viewer = new MeatDiffViewer({
 		theme,
 		summary: "",
@@ -123,7 +126,7 @@ test("shows Meat progress until the reading diff is ready", () => {
 	viewer.handleInput("\t");
 	viewer.setProgress("chunk 2/3: thinking (turn 4)");
 	const pending = viewer.render(98);
-	assert.ok(pending.some((line) => line.includes("Meat is processing")));
+	assert.ok(pending.some((line) => line.includes("Reading diff in progress")));
 	assert.ok(
 		pending.some((line) => line.includes("chunk 2/3: thinking (turn 4)")),
 	);
@@ -135,7 +138,7 @@ test("shows Meat progress until the reading diff is ready", () => {
 	assert.ok(ready.some((line) => line.includes("old one")));
 });
 
-test("starts Meat only when requested from the on-demand reading view", () => {
+test("starts generation only when requested from the on-demand reading view", () => {
 	let starts = 0;
 	const viewer = new MeatDiffViewer({
 		theme,
@@ -149,15 +152,15 @@ test("starts Meat only when requested from the on-demand reading view", () => {
 	});
 
 	assert.ok(
-		viewer.render(98).some((line) => line.includes("Meat is on demand")),
+		viewer.render(98).some((line) => line.includes("Reading diff on demand")),
 	);
 	viewer.handleInput("\t");
-	assert.ok(viewer.render(98).some((line) => line.includes("Start Meat?")));
+	assert.ok(viewer.render(98).some((line) => line.includes("Build reading diff?")));
 	viewer.handleInput("\r");
 	viewer.handleInput("\r");
 	assert.equal(starts, 1);
 	assert.ok(
-		viewer.render(98).some((line) => line.includes("Meat is processing")),
+		viewer.render(98).some((line) => line.includes("Reading diff in progress")),
 	);
 
 	viewer.setReading(diff, "Ready on demand");
@@ -202,15 +205,15 @@ test("offers a restart command after a reading diff failure", () => {
 	const failed = viewer.render(98);
 	assert.ok(failed.some((line) => line.includes("Reading diff failed")));
 	assert.ok(
-		failed.some((line) => line.includes("Press Enter (or R) to restart Meat")),
+		failed.some((line) => line.includes("Press Enter (or R) to retry the reading diff")),
 	);
 	// The restart hint is advertised in the footer (wide terminals) and help.
 	assert.ok(
-		viewer.render(140).some((line) => line.includes("Enter/R restart Meat")),
+		viewer.render(140).some((line) => line.includes("Enter/R retry")),
 	);
 	viewer.handleInput("?");
 	assert.ok(
-		viewer.render(98).some((line) => line.includes("Enter or R restarts Meat")),
+		viewer.render(98).some((line) => line.includes("Enter or R retries the reading diff")),
 	);
 	viewer.handleInput("?");
 
@@ -218,7 +221,7 @@ test("offers a restart command after a reading diff failure", () => {
 	viewer.handleInput("\r");
 	assert.equal(starts, 1);
 	const retried = viewer.render(98);
-	assert.ok(retried.some((line) => line.includes("Meat is processing")));
+	assert.ok(retried.some((line) => line.includes("Reading diff in progress")));
 	assert.ok(retried.every((line) => !line.includes("Reading diff failed")));
 
 	// A second failure can be restarted again with R, from either mode.
@@ -228,14 +231,14 @@ test("offers a restart command after a reading diff failure", () => {
 	viewer.handleInput("R");
 	assert.equal(starts, 2);
 	const restarted = viewer.render(98);
-	assert.ok(restarted.some((line) => line.includes("Meat is processing")));
+	assert.ok(restarted.some((line) => line.includes("Reading diff in progress")));
 	assert.ok(restarted.every((line) => !line.includes("still failing")));
 
 	viewer.setReading(diff, "Recovered");
 	assert.ok(viewer.render(98).some((line) => line.includes("Recovered")));
 });
 
-test("without a startReading hook the failure panel only points at /meat", () => {
+test("without a startReading hook the failure panel only points at /review", () => {
 	const viewer = new MeatDiffViewer({
 		theme,
 		summary: "",
@@ -250,10 +253,10 @@ test("without a startReading hook the failure panel only points at /meat", () =>
 	const failed = viewer.render(98);
 	assert.ok(
 		failed.some((line) =>
-			line.includes("Close the viewer and run /meat again"),
+			line.includes("Close the viewer and run /review again"),
 		),
 	);
-	assert.ok(failed.every((line) => !line.includes("Enter/R restart Meat")));
+	assert.ok(failed.every((line) => !line.includes("Enter/R retry")));
 });
 
 test("selects diff text with a left drag and comments it with a right click", async () => {
@@ -280,7 +283,7 @@ test("selects diff text with a left drag and comments it with a right click", as
 	// Split layout, no sidebar at this width: the old pane starts after the
 	// 4-column line number, marker and comment badge.
 	const sourceColumn = 4 + 5;
-	const rows = viewer.render(98);
+	const rows = viewer.render(98).map(stripVTControlCharacters);
 	const targetRow = rows.findIndex(
 		(line) => line.includes("old one") && line.includes("new one"),
 	);
@@ -297,7 +300,7 @@ test("selects diff text with a left drag and comments it with a right click", as
 	viewer.handleInput(`\x1b[<32;${toX};${y}M`);
 	viewer.handleInput(`\x1b[<0;${toX};${y}m`);
 	const selected = viewer.render(98);
-	const selectedRow = selected[targetRow] ?? "";
+	const selectedRow = stripVTControlCharacters(selected[targetRow] ?? "");
 	assert.ok(selectedRow.includes("[sel]old[/sel] one"));
 	assert.ok(
 		selectedRow.includes("new one") && !selectedRow.includes("[sel]new"),
@@ -498,7 +501,7 @@ test("toggles side-by-side and unified layout with s", () => {
 	assert.ok(viewer.render(98).some((line) => line.includes("SIDE-BY-SIDE")));
 	viewer.handleInput("s");
 	assert.ok(viewer.render(98).some((line) => line.includes("UNIFIED")));
-	const layoutColumn = visibleWidth("🥩 pi-meat  READING ✨  ORIGINAL  ") + 1;
+	const layoutColumn = visibleWidth("Pi Review  READING ✨  ORIGINAL  ") + 1;
 	viewer.handleInput(`\x1b[<0;${layoutColumn};1M`);
 	assert.ok(viewer.render(98).some((line) => line.includes("SIDE-BY-SIDE")));
 });
@@ -522,7 +525,7 @@ test("selects sidebar files and scrolls diff with SGR mouse input", () => {
 	viewer.handleInput("\x1b[<0;2;10M");
 	assert.ok(viewer.render(120).some((line) => line.includes("3/3 · src/c.ts")));
 	viewer.handleInput("\x1b[<65;80;8M");
-	const scrolled = viewer.render(120);
+	const scrolled = viewer.render(120).map(stripVTControlCharacters);
 	assert.ok(scrolled.some((line) => line.includes("line 4/")));
 	assert.ok(scrolled.some((line) => line.includes("line 2")));
 });
@@ -793,8 +796,8 @@ test("reaches final unified line and sanitizes terminal controls", () => {
 	viewer.render(72);
 	for (let index = 0; index < 100; index++) viewer.handleInput("j");
 	const lines = viewer.render(72);
-	assert.ok(lines.some((line) => line.includes("line    30�[31m")));
+	assert.ok(lines.map(stripVTControlCharacters).some((line) => line.includes("line    30�[31m")));
 	assert.ok(
-		lines.every((line) => !line.includes("\t") && !line.includes("\u001b")),
+		lines.every((line) => !line.includes("\t") && !line.includes("\u001b[31m")),
 	);
 });

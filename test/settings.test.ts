@@ -7,7 +7,7 @@ import type { ExtensionContext } from "@earendil-works/pi-coding-agent";
 import {
 	loadMeatSettings,
 	resolveMeatModel,
-} from "../extensions/pi-meat/settings.ts";
+} from "../extensions/pi-review/settings.ts";
 
 test("loads validated settings and treats missing file as defaults", async () => {
 	const directory = await mkdtemp(join(tmpdir(), "pi-meat-settings-"));
@@ -49,7 +49,7 @@ test("rejects unavailable configured model instead of silently switching provide
 	} as unknown as ExtensionContext;
 	await assert.rejects(
 		resolveMeatModel(ctx, "saved/model"),
-		/Configured pi-meat model is unavailable/,
+		/Configured Pi Review model is unavailable/,
 	);
 });
 
@@ -61,7 +61,7 @@ test("rejects model keys containing terminal controls", async () => {
 	} as unknown as ExtensionContext;
 	await assert.rejects(
 		resolveMeatModel(ctx, `${unsafe.provider}/${unsafe.id}`),
-		/Configured pi-meat model is unavailable/,
+		/Configured Pi Review model is unavailable/,
 	);
 	assert.equal(await resolveMeatModel(ctx, undefined), undefined);
 });
@@ -73,7 +73,7 @@ test("rejects malformed settings instead of silently switching model", async () 
 	process.env.PI_MEAT_SETTINGS = path;
 	try {
 		await writeFile(path, "{broken");
-		await assert.rejects(loadMeatSettings(), /Invalid pi-meat settings JSON/);
+		await assert.rejects(loadMeatSettings(), /Invalid Pi Review settings JSON/);
 		await writeFile(path, '{"defaultModel":42}\n');
 		await assert.rejects(loadMeatSettings(), /defaultModel must be a string/);
 		await writeFile(path, '{"thinkingLevel":"turbo"}\n');

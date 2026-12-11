@@ -2,11 +2,11 @@
 
 ## Project
 
-pi-meat is a TypeScript Pi extension with a Go bridge. It turns Git diffs into smaller reading diffs and opens them in a navigable viewer.
+Pi Review is a TypeScript Pi extension with a Go bridge. It lets users browse Git changes, leave inline comments, and hand a review off to their Pi agent.
 
 ## Repository layout
 
-- `extensions/pi-meat/`: Pi extension, viewer, cache, settings, and bridge client
+- `extensions/pi-review/`: Pi extension, viewer, cache, settings, and bridge client
 - `bridge/`: Go abridgement bridge
 - `internal/`: shared Go logic
 - `test/`: TypeScript tests

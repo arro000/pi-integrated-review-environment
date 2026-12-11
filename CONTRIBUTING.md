@@ -1,10 +1,10 @@
-# Contributing to pi-meat
+# Contributing to Pi Review
 
 Thanks for helping improve pi-meat.
 
 ## Before starting
 
-- Search [existing issues](https://github.com/arro000/pi-meat/issues).
+- Search [existing issues](https://github.com/arro000/pi-review/issues).
 - Use issue before large feature, protocol change, dependency swap, or UX redesign.
 - Report vulnerabilities privately per [SECURITY.md](SECURITY.md).
 - Keep scope small and explain user-visible tradeoffs.
@@ -14,8 +14,8 @@ Thanks for helping improve pi-meat.
 Requirements: Node.js 24+, Go 1.24.13+, Git, and Pi.
 
 ```bash
-git clone https://github.com/arro000/pi-meat.git
-cd pi-meat
+git clone https://github.com/arro000/pi-review.git
+cd pi-review
 npm ci
 npm test
 npm run check
