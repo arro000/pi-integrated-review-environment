@@ -7,7 +7,7 @@
 - local validation-tool results derived only from selected diff;
 - provider state needed to continue same model conversation.
 
-Repository read/grep tools are disabled for abridgement. Pi Review does not intentionally send unrelated repository files, ignored files, `.git` metadata, or local cache contents.
+Repository read/grep tools are disabled for abridgement. Pi Integrated Review Environment does not intentionally send unrelated repository files, ignored files, `.git` metadata, or local cache contents.
 
 Provider handling, retention, and training policies depend on model/provider configured in Pi. Review provider policy before processing sensitive code.
 
@@ -35,7 +35,7 @@ Default settings: `~/.pi/agent/pi-meat.json`
 - selected default model label, reading diff thinking level, startup mode, and the background pre-processing toggle;
 - no API key or provider credential.
 
-Cache is plaintext. On each run, Pi Review recursively tightens current and legacy cache trees to `0700` directories and `0600` files on POSIX systems. Disk encryption, backups, administrator access, malware, and custom cache locations remain outside Pi Review control.
+Cache is plaintext. On each run, Pi Integrated Review Environment recursively tightens current and legacy cache trees to `0700` directories and `0600` files on POSIX systems. Disk encryption, backups, administrator access, malware, and custom cache locations remain outside Pi Integrated Review Environment control.
 
 ## Credentials
 
@@ -55,4 +55,4 @@ Use `PI_MEAT_CACHE` to choose another location. Use `--fresh` to bypass cached r
 
 ## Telemetry
 
-Pi Review adds no independent analytics or telemetry. Network traffic consists of provider calls made through Pi and possible Go module downloads when helper falls back to `go run`.
+Pi Integrated Review Environment adds no independent analytics or telemetry. Network traffic consists of provider calls made through Pi and possible Go module downloads when helper falls back to `go run`.

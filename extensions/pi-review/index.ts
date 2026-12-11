@@ -17,7 +17,7 @@ import {
 	resolveMeatModel,
 } from "./settings.ts";
 
-const BRAND = "Pi Review";
+const BRAND = "Pi Integrated Review Environment";
 
 interface ArtifactEntry {
 	summary: string;
@@ -120,7 +120,7 @@ export default function piReview(pi: ExtensionAPI) {
 		handler: async (args, ctx) => {
 			if (ctx.mode !== "tui") {
 				ctx.ui.notify(
-					"Pi Review currently requires Pi's interactive TUI",
+					"Pi Integrated Review Environment currently requires Pi's interactive TUI",
 					"error",
 				);
 				return;
@@ -332,7 +332,7 @@ export default function piReview(pi: ExtensionAPI) {
 	pi.registerCommand("meat", { ...reviewCommand, description: "Alias for /review" });
 
 	const settingsCommand: Parameters<ExtensionAPI["registerCommand"]>[1] = {
-		description: "Configure Pi Review",
+		description: "Configure Pi Integrated Review Environment",
 		handler: async (_args, ctx) => {
 			await openMeatSettingsSafely(ctx);
 		},
@@ -344,7 +344,7 @@ export default function piReview(pi: ExtensionAPI) {
 	});
 
 	pi.registerShortcut("ctrl+shift+m", {
-		description: "Open Pi Review settings",
+		description: "Open Pi Integrated Review Environment settings",
 		handler: async (ctx) => {
 			await openMeatSettingsSafely(ctx);
 		},

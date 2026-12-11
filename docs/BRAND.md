@@ -1,6 +1,6 @@
-# Pi Review brand guide
+# Pi Integrated Review Environment brand guide
 
-Use **Pi Review** in prose and UI. Use `pi-review` for the GitHub repository and `@andreaarrighi/pi-review` for the npm package. The primary commands are `/review` and `/review-settings`; mention `/meat` and `/meat-settings` as compatibility aliases when useful.
+Use **Pi Integrated Review Environment** in prose and primary headings. Use **Pi Review** as the short label where terminal space is limited. Use `pi-integrated-review-environment` for the GitHub repository and `@arro000/pi-integrated-review-environment` for the npm package. The primary commands are `/review` and `/review-settings`; mention `/meat` and `/meat-settings` as compatibility aliases when useful.
 
 **One-line description:** Browse Git changes, leave inline comments, and review them with your Pi agent.
 

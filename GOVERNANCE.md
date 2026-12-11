@@ -1,6 +1,6 @@
 # Governance
 
-Pi Review uses lightweight single-maintainer governance.
+Pi Integrated Review Environment uses lightweight single-maintainer governance.
 
 ## Maintainer
 

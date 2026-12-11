@@ -1,6 +1,6 @@
 # Architecture
 
-Pi Review's TypeScript extension owns Git selection, the viewer, inline comments, and the handoff to the Pi agent. Meat is an internal dependency that builds the optional reading diff.
+Pi Integrated Review Environment's TypeScript extension owns Git selection, the viewer, inline comments, and the handoff to the Pi agent. Meat is an internal dependency that builds the optional reading diff.
 
 ```text
 Git selector

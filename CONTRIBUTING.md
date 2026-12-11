@@ -1,10 +1,10 @@
-# Contributing to Pi Review
+# Contributing to Pi Integrated Review Environment
 
 Thanks for helping improve pi-meat.
 
 ## Before starting
 
-- Search [existing issues](https://github.com/arro000/pi-review/issues).
+- Search [existing issues](https://github.com/arro000/pi-integrated-review-environment/issues).
 - Use issue before large feature, protocol change, dependency swap, or UX redesign.
 - Report vulnerabilities privately per [SECURITY.md](SECURITY.md).
 - Keep scope small and explain user-visible tradeoffs.
@@ -14,8 +14,8 @@ Thanks for helping improve pi-meat.
 Requirements: Node.js 24+, Go 1.24.13+, Git, and Pi.
 
 ```bash
-git clone https://github.com/arro000/pi-review.git
-cd pi-review
+git clone https://github.com/arro000/pi-integrated-review-environment.git
+cd pi-integrated-review-environment
 npm ci
 npm test
 npm run check

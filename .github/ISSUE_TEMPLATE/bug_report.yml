@@ -1,5 +1,5 @@
 name: Bug report
-description: Report reproducible Pi Review problem
+description: Report reproducible Pi Integrated Review Environment problem
 title: "[Bug]: "
 labels: [bug]
 body:
@@ -11,7 +11,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Pi Review version
+      label: Pi Integrated Review Environment version
       placeholder: 0.1.0 or commit SHA
     validations:
       required: true

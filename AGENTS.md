@@ -2,7 +2,7 @@
 
 ## Project
 
-Pi Review is a TypeScript Pi extension with a Go bridge. It lets users browse Git changes, leave inline comments, and hand a review off to their Pi agent.
+Pi Integrated Review Environment is a TypeScript Pi extension with a Go bridge. It lets users browse Git changes, leave inline comments, and hand a review off to their Pi agent.
 
 ## Repository layout
 

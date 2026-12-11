@@ -1,4 +1,4 @@
-module github.com/arro000/pi-review/bridge
+module github.com/arro000/pi-integrated-review-environment/bridge
 
 go 1.24.13
 

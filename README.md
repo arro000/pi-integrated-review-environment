@@ -1,20 +1,20 @@
 <div align="center">
 
-# Pi Review
+# Pi Integrated Review Environment
 
 **Browse Git changes, leave inline comments, and review them with your Pi agent.**
 
-[![CI](https://github.com/arro000/pi-review/actions/workflows/ci.yml/badge.svg)](https://github.com/arro000/pi-review/actions/workflows/ci.yml)
+[![CI](https://github.com/arro000/pi-integrated-review-environment/actions/workflows/ci.yml/badge.svg)](https://github.com/arro000/pi-integrated-review-environment/actions/workflows/ci.yml)
 [![Pi](https://img.shields.io/badge/Pi-1.9.1%2B-blue)](https://pi.dev)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-![Pi Review — browse diffs, comment, and hand off to your agent](assets/pi-review-preview.png)
+![Pi Integrated Review Environment — browse diffs, comment, and hand off to your agent](assets/pi-review-preview.png)
 
 </div>
 
-## Why Pi Review?
+## Why use it?
 
-A long diff is hard to navigate, and a review prompt alone doesn't tell your agent what caught your eye. Pi Review gives you a terminal diff viewer where you can move between files, mark the lines you want to discuss, and hand that context to the agent in your current [Pi](https://pi.dev) session.
+A long diff is hard to navigate, and a review prompt alone doesn't tell your agent what caught your eye. Pi Integrated Review Environment gives you a terminal diff viewer where you can move between files, mark the lines you want to discuss, and hand that context to the agent in your current [Pi](https://pi.dev) session.
 
 - **Open the original immediately.** Browse a commit, a range, or your staged and unstaged changes in unified or side-by-side view.
 - **Read a shorter diff when it helps.** Generate a reading diff with a model already authenticated in Pi, then switch back to the untouched original whenever you need it.
@@ -26,16 +26,16 @@ A long diff is hard to navigate, and a review prompt alone doesn't tell your age
 You need the interactive Pi 1.9.1+ TUI, Node.js 24+, Go 1.24.13+, and Git. Go runs the bundled bridge from source when no trusted prebuilt helper is available.
 
 ```bash
-pi install git:github.com/arro000/pi-review
+pi install git:github.com/arro000/pi-integrated-review-environment
 ```
 
 To try it for one session instead:
 
 ```bash
-pi -e git:github.com/arro000/pi-review
+pi -e git:github.com/arro000/pi-integrated-review-environment
 ```
 
-**Upgrading from pi-meat?** Remove the old installation first (`pi remove npm:@andreaarrighi/pi-meat` if you installed from npm). Your cache and settings are reused, and `/meat`, `/meat-settings`, and `Ctrl+Shift+M` still work. The new npm package name is `@andreaarrighi/pi-review`; use Git until the first release under that name.
+**Upgrading?** Remove the old source first to avoid loading the extension twice: `pi remove npm:@andreaarrighi/pi-meat` for the old npm release, or `pi remove git:github.com/arro000/pi-review` for the previous Git source. Your cache and settings are reused, and `/meat`, `/meat-settings`, and `Ctrl+Shift+M` still work. The new npm package name is `@arro000/pi-integrated-review-environment`; use Git until the first release under that name.
 
 ## Start a review
 
@@ -63,15 +63,15 @@ Press `?` for viewer controls. `q` closes the viewer. If generation fails, `Ente
 
 Use `/review-settings` (or `/review settings`) to choose an independent model and thinking level for reading diffs without changing Pi's active settings. Generation starts when the viewer opens by default. In `on-demand` mode, switch to **Reading** and press `Enter` to start it. Background pre-processing is off by default; enabling it sends new committed diffs to your provider without asking each time.
 
-Pi Review sends the selected diff to the configured provider to build a reading diff. That call has no repository read or grep tools. The subsequent review is a regular Pi agent turn and can use the tools available in your session. Pi packages run with your user permissions.
+Pi Integrated Review Environment sends the selected diff to the configured provider to build a reading diff. That call has no repository read or grep tools. The subsequent review is a regular Pi agent turn and can use the tools available in your session. Pi packages run with your user permissions.
 
 Original and reading diffs are cached as plaintext under `~/.pi/agent/cache/pi-meat/`; settings remain at `~/.pi/agent/pi-meat.json` for compatibility. See [Privacy and data flow](docs/PRIVACY.md) for storage, retention, and provider boundaries.
 
 ## Development
 
 ```bash
-git clone https://github.com/arro000/pi-review.git
-cd pi-review
+git clone https://github.com/arro000/pi-integrated-review-environment.git
+cd pi-integrated-review-environment
 npm ci
 npm run release:check
 pi -e .
@@ -85,4 +85,4 @@ See the [architecture](docs/ARCHITECTURE.md), [changelog](CHANGELOG.md), [contri
 
 ## License
 
-[Apache-2.0](LICENSE). Pi Review is an independent Pi extension. It uses Meat internally for reading-diff generation; see [NOTICE](NOTICE) for attribution.
+[Apache-2.0](LICENSE). Pi Integrated Review Environment is an independent Pi extension. It uses Meat internally for reading-diff generation; see [NOTICE](NOTICE) for attribution.

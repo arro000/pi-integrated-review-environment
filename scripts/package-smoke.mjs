@@ -58,13 +58,13 @@ try {
 	const packageRoot = join(
 		temporary,
 		"node_modules",
-		"@andreaarrighi",
-		"pi-review",
+		"@arro000",
+		"pi-integrated-review-environment",
 	);
 	const manifest = JSON.parse(
 		readFileSync(join(packageRoot, "package.json"), "utf8"),
 	);
-	if (manifest.name !== "@andreaarrighi/pi-review")
+	if (manifest.name !== "@arro000/pi-integrated-review-environment")
 		throw new Error("wrong package name");
 	if (manifest.main !== undefined)
 		throw new Error("Pi-only package must not declare main");

@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Security vulnerability
-    url: https://github.com/arro000/pi-review/security/advisories/new
+    url: https://github.com/arro000/pi-integrated-review-environment/security/advisories/new
     about: Report security issues privately.
   - name: Support guide
-    url: https://github.com/arro000/pi-review/blob/main/SUPPORT.md
+    url: https://github.com/arro000/pi-integrated-review-environment/blob/main/SUPPORT.md
     about: Read support and redaction guidance before filing issue.

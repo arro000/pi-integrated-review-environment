@@ -42,6 +42,6 @@ jobs:
       - name: Create GitHub release
         run: >-
           gh release create "${GITHUB_REF_NAME}" --verify-tag --generate-notes
-          --title "Pi Review ${GITHUB_REF_NAME}"
+          --title "Pi Integrated Review Environment ${GITHUB_REF_NAME}"
         env:
           GH_TOKEN: ${{ github.token }}

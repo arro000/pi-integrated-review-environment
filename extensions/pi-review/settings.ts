@@ -57,7 +57,7 @@ export async function loadMeatSettings(): Promise<MeatSettings> {
 	} catch (error) {
 		if (isNodeError(error) && error.code === "ENOENT") return {};
 		throw new Error(
-			`Could not read Pi Review settings: ${error instanceof Error ? error.message : String(error)}`,
+			`Could not read Pi Integrated Review Environment settings: ${error instanceof Error ? error.message : String(error)}`,
 			{ cause: error },
 		);
 	}
@@ -65,21 +65,21 @@ export async function loadMeatSettings(): Promise<MeatSettings> {
 	try {
 		value = JSON.parse(source) as MeatSettings;
 	} catch (error) {
-		throw new Error("Invalid Pi Review settings JSON", { cause: error });
+		throw new Error("Invalid Pi Integrated Review Environment settings JSON", { cause: error });
 	}
 	if (typeof value !== "object" || value === null)
-		throw new Error("Invalid Pi Review settings: expected object");
+		throw new Error("Invalid Pi Integrated Review Environment settings: expected object");
 	if (
 		value.defaultModel !== undefined &&
 		typeof value.defaultModel !== "string"
 	)
-		throw new Error("Invalid Pi Review settings: defaultModel must be a string");
+		throw new Error("Invalid Pi Integrated Review Environment settings: defaultModel must be a string");
 	if (
 		value.thinkingLevel !== undefined &&
 		!THINKING_LEVELS.includes(value.thinkingLevel)
 	)
 		throw new Error(
-			"Invalid Pi Review settings: thinkingLevel must be a supported level",
+			"Invalid Pi Integrated Review Environment settings: thinkingLevel must be a supported level",
 		);
 	if (
 		value.startupMode !== undefined &&
@@ -87,14 +87,14 @@ export async function loadMeatSettings(): Promise<MeatSettings> {
 		value.startupMode !== "on-demand"
 	)
 		throw new Error(
-			"Invalid Pi Review settings: startupMode must be default or on-demand",
+			"Invalid Pi Integrated Review Environment settings: startupMode must be default or on-demand",
 		);
 	if (
 		value.backgroundPreprocess !== undefined &&
 		typeof value.backgroundPreprocess !== "boolean"
 	)
 		throw new Error(
-			"Invalid Pi Review settings: backgroundPreprocess must be a boolean",
+			"Invalid Pi Integrated Review Environment settings: backgroundPreprocess must be a boolean",
 		);
 	return {
 		...(value.defaultModel ? { defaultModel: value.defaultModel } : {}),
@@ -128,7 +128,7 @@ export async function resolveMeatModel(
 		);
 		if (selected) return selected;
 		throw new Error(
-			`Configured Pi Review model is unavailable: ${configured}. Open /review-settings to choose another.`,
+			`Configured Pi Integrated Review Environment model is unavailable: ${configured}. Open /review-settings to choose another.`,
 		);
 	}
 	return ctx.model &&
@@ -316,7 +316,7 @@ export async function openMeatSettings(ctx: ExtensionContext): Promise<void> {
 		);
 		const container = new Container();
 		container.addChild(
-			new Text(theme.fg("accent", theme.bold("Pi Review settings")), 1, 1),
+			new Text(theme.fg("accent", theme.bold("Pi Integrated Review Environment settings")), 1, 1),
 		);
 		container.addChild(
 			new Text(theme.fg("dim", "Enter changes setting · Esc closes"), 1, 0),

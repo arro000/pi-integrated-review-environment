@@ -49,7 +49,7 @@ test("rejects unavailable configured model instead of silently switching provide
 	} as unknown as ExtensionContext;
 	await assert.rejects(
 		resolveMeatModel(ctx, "saved/model"),
-		/Configured Pi Review model is unavailable/,
+		/Configured Pi Integrated Review Environment model is unavailable/,
 	);
 });
 
@@ -61,7 +61,7 @@ test("rejects model keys containing terminal controls", async () => {
 	} as unknown as ExtensionContext;
 	await assert.rejects(
 		resolveMeatModel(ctx, `${unsafe.provider}/${unsafe.id}`),
-		/Configured Pi Review model is unavailable/,
+		/Configured Pi Integrated Review Environment model is unavailable/,
 	);
 	assert.equal(await resolveMeatModel(ctx, undefined), undefined);
 });
@@ -73,7 +73,7 @@ test("rejects malformed settings instead of silently switching model", async () 
 	process.env.PI_MEAT_SETTINGS = path;
 	try {
 		await writeFile(path, "{broken");
-		await assert.rejects(loadMeatSettings(), /Invalid Pi Review settings JSON/);
+		await assert.rejects(loadMeatSettings(), /Invalid Pi Integrated Review Environment settings JSON/);
 		await writeFile(path, '{"defaultModel":42}\n');
 		await assert.rejects(loadMeatSettings(), /defaultModel must be a string/);
 		await writeFile(path, '{"thinkingLevel":"turbo"}\n');

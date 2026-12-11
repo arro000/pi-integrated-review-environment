@@ -1,5 +1,5 @@
 {
-  "name": "@andreaarrighi/pi-review",
+  "name": "@arro000/pi-integrated-review-environment",
   "version": "0.4.0",
   "description": "Review Git changes in Pi: browse diffs, leave inline comments, and hand off to your agent.",
   "type": "module",
@@ -9,13 +9,13 @@
     "email": "arrighi000@gmail.com",
     "url": "https://github.com/arro000"
   },
-  "homepage": "https://github.com/arro000/pi-review#readme",
+  "homepage": "https://github.com/arro000/pi-integrated-review-environment#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/arro000/pi-review.git"
+    "url": "git+https://github.com/arro000/pi-integrated-review-environment.git"
   },
   "bugs": {
-    "url": "https://github.com/arro000/pi-review/issues"
+    "url": "https://github.com/arro000/pi-integrated-review-environment/issues"
   },
   "engines": {
     "node": ">=24"
@@ -62,7 +62,7 @@
     "extensions": [
       "./extensions/pi-review/index.ts"
     ],
-    "image": "https://raw.githubusercontent.com/arro000/pi-review/main/assets/pi-review-preview.png"
+    "image": "https://raw.githubusercontent.com/arro000/pi-integrated-review-environment/main/assets/pi-review-preview.png"
   },
   "peerDependencies": {
     "@earendil-works/pi-ai": "^1.9.1",

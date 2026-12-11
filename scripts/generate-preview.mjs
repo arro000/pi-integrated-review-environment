@@ -110,8 +110,9 @@ function chunk(type, data) {
 rect(0, 0, width, height, colors.background);
 rect(48, 48, width - 96, height - 96, colors.panel);
 rect(48, 48, 14, height - 96, colors.accent);
-text("PI REVIEW", 112, 105, 12, colors.text);
-text("REVIEW GIT CHANGES WITH PI", 116, 228, 5, colors.muted);
+text("PI INTEGRATED", 112, 82, 9, colors.text);
+text("REVIEW ENVIRONMENT", 112, 159, 9, colors.text);
+text("REVIEW GIT CHANGES WITH PI", 116, 254, 5, colors.muted);
 rect(116, 334, 350, 54, colors.red);
 rect(116, 406, 500, 54, colors.green);
 text("- NOISE", 140, 345, 4, colors.text);
