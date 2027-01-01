@@ -70,9 +70,9 @@
     "@earendil-works/pi-tui": "^1.9.1"
   },
   "devDependencies": {
-    "@earendil-works/pi-ai": "1.9.1",
-    "@earendil-works/pi-coding-agent": "1.9.1",
-    "@earendil-works/pi-tui": "1.9.1",
+    "@earendil-works/pi-ai": "1.11.0",
+    "@earendil-works/pi-coding-agent": "1.11.0",
+    "@earendil-works/pi-tui": "1.11.0",
     "@types/node": "^24.19.5",
     "typescript": "^5.9.0"
   }
